@@ -131,6 +131,8 @@ const MAX_JSON_DEPTH = 10;
 export interface PaginatedResponse<T> {
   data: T[];
   meta: {
+    skip?: number;
+    take?: number;
     total: number;
     page: number;
     pageSize: number;
@@ -388,7 +390,9 @@ export class SharesService {
       lastAccessedAt: lastAccessedByShareId.get(s.id) ?? null,
     }));
 
-    return toPaginatedEnvelope(dataWithLastAccessed, total, page, pageSize);
+    // #1556: also report the effective offset window alongside page/pageSize.
+    const envelope = toPaginatedEnvelope(dataWithLastAccessed, total, page, pageSize);
+    return { ...envelope, meta: { ...envelope.meta, skip, take } };
   }
 
   @MapDbErrors()
