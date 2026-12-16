@@ -481,9 +481,7 @@ export default function SettingsPage() {
             </CardHeader>
             <CardContent>
               {profiles.length === 0 ? (
-                <div className="rounded-md border border-dashed py-10 text-center text-sm text-muted-foreground">
-                  {t("settings.custom.empty")}
-                </div>
+                <EmptyState title={t("settings.custom.empty")} />
               ) : (
                 <div className="rounded-md border overflow-x-auto">
                   <Table>
